@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars
+secrets.h
+
+# Not shared: this board's Worker address
+config.local.h
+
+# Raw photos and notes, not checked for private details
+/*.jpeg
+/*.jpg
+/*.png
+/PLAN.md

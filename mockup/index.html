@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Status board: screen mockup</title>
+<style>
+  :root { --scale: 2; }
+  body { margin: 0; padding: 24px 32px 48px; font: 15px/1.5 system-ui, sans-serif; background: #eef0f3; color: #1d2330; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .intro { max-width: 900px; margin: 0 0 16px; color: #4a5263; }
+  .toolbar { margin: 0 0 24px; display: flex; gap: 8px; align-items: center; }
+  .toolbar button { font: inherit; padding: 4px 12px; border: 1px solid #b8bfcc; background: #fff; border-radius: 6px; cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: #1d2330; color: #fff; border-color: #1d2330; }
+  .grid { display: flex; flex-wrap: wrap; gap: 32px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 8px; max-width: calc(320px * var(--scale)); color: #4a5263; font-size: 14px; }
+  figcaption b { color: #1d2330; }
+  .frame { width: calc(320px * var(--scale)); height: calc(240px * var(--scale)); padding: 10px; background: #111; border-radius: 10px; box-sizing: content-box; }
+  .scaler { width: 320px; height: 240px; transform: scale(var(--scale)); transform-origin: 0 0; }
+
+  /* One Nextion screen: 320 x 240, solid colours, fixed font sizes 16, 24, 32, 48 */
+  .scr { position: relative; width: 320px; height: 240px; overflow: hidden; font-family: Arial, Helvetica, sans-serif; color: #fff; }
+  .top, .bottom { position: absolute; left: 0; right: 0; height: 28px; display: flex; align-items: center; padding: 0 8px; font-size: 16px; }
+  .top { top: 0; background: #1b2a4a; color: #fff; justify-content: space-between; }
+  .bottom { bottom: 0; background: #1b2a4a; color: #c9d2e3; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .main { position: absolute; top: 28px; bottom: 28px; left: 0; right: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 4px; }
+  .f48 { font-size: 48px; font-weight: bold; line-height: 52px; }
+  .f32 { font-size: 32px; font-weight: bold; line-height: 36px; }
+  .f24 { font-size: 24px; line-height: 28px; }
+  .f16 { font-size: 16px; line-height: 20px; }
+
+  .green { background: #0a7d3b; } .red { background: #c62828; } .amber { background: #f9a825; color: #1d2330; }
+  .blue { background: #1565c0; } .grey { background: #5f6670; } .dark { background: #0d1526; }
+
+  /* List view for several items */
+  .list { position: absolute; top: 28px; bottom: 28px; left: 0; right: 0; background: #0d1526; }
+  .row { height: 46px; display: flex; align-items: center; border-bottom: 1px solid #0d1526; }
+  .row .tag { width: 72px; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; }
+  .row .what { flex: 1; padding: 0 8px; font-size: 16px; line-height: 19px; overflow: hidden; white-space: nowrap; }
+  .row .what small { display: block; font-size: 16px; color: #aab4c6; }
+  .row .info { width: 64px; text-align: right; padding-right: 8px; font-size: 16px; }
+  .row.r-red .what, .row.r-red .info { background: #3a1414; }
+  .row.r-amber .what, .row.r-amber .info { background: #3a3010; }
+  .row.r-blue .what, .row.r-blue .info { background: #10253f; }
+  .row .what, .row .info { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .row .info { align-items: flex-end; }
+
+  /* Stale: the same picture in faded colours (the Nextion has no transparency) */
+  .stale .top { background: #4a4f57; }
+  .stale .tag.red { background: #7a3b3b; } .stale .tag.amber { background: #8a7640; color: #1d2330; }
+  .stale .row .what, .stale .row .info { color: #9aa1ab; }
+  .stale .row.r-red .what, .stale .row.r-red .info { background: #2a1f1f; }
+  .stale .row.r-amber .what, .stale .row.r-amber .info { background: #2a271c; }
+
+  .notes { max-width: 900px; margin-top: 40px; }
+  .notes h2 { font-size: 18px; margin: 24px 0 8px; }
+  .notes li { margin: 4px 0; }
+  code { background: #dde1e8; padding: 0 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>Status board: screen mockup</h1>
+<p class="intro">Every screen the desk board can show, at the real size of the Nextion NX3224T028 (320 × 240), drawn only with what the Basic screen can do: solid colours, boxes and text in fixed font sizes. Nothing here is final until you approve it. Tap areas are large because the touch screen is resistive (press, not swipe).</p>
+
+<div class="toolbar">
+  <span>Zoom:</span>
+  <button type="button" data-scale="1" aria-pressed="false">1× (real size on a normal screen)</button>
+  <button type="button" data-scale="2" aria-pressed="true">2×</button>
+</div>
+
+<div class="grid">
+
+  <!-- 1 Connecting -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr dark">
+      <div class="top"><span>STATUS BOARD</span><span>--:--</span></div>
+      <div class="main">
+        <div class="f24">Connecting…</div>
+        <div class="f16" style="text-align:left; margin-top:12px; font-family: 'Courier New', monospace;">
+          Wi-Fi&nbsp;&nbsp;&nbsp;OK<br>Clock&nbsp;&nbsp;&nbsp;OK<br>Worker&nbsp;&nbsp;...
+        </div>
+      </div>
+      <div class="bottom">Starting up</div>
+    </div></div></div>
+    <figcaption><b>1. Connecting.</b> After power-on: Wi-Fi, then the clock (needed to check the certificate), then the Worker. If one step fails, it shows which.</figcaption>
+  </figure>
+
+  <!-- 2 All clear -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr green">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:58</span></div>
+      <div class="main">
+        <div class="f48">ALL OK</div>
+        <div class="f16">No alerts</div>
+      </div>
+      <div class="bottom">Live · updated 09:42</div>
+    </div></div></div>
+    <figcaption><b>2. All clear.</b> The green dot means the link to the Worker is live. "Updated" is the time of the last change from the Worker.</figcaption>
+  </figure>
+
+  <!-- 3 Down -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr red">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:58</span></div>
+      <div class="main">
+        <div class="f48">DOWN</div>
+        <div class="f24">example.org</div>
+        <div class="f16">Error 503 · since 09:37 (21 min)</div>
+      </div>
+      <div class="bottom">Checking every minute</div>
+    </div></div></div>
+    <figcaption><b>3. One site down.</b> The error is the last answer from the Worker's own check ("no answer" if it timed out). It cannot be dismissed: it clears itself after 2 good checks.</figcaption>
+  </figure>
+
+  <!-- 4 Several at once -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:58</span></div>
+      <div class="list">
+        <div class="row r-red"><div class="tag red">DOWN</div><div class="what">example.org<small>since 09:37</small></div><div class="info">503</div></div>
+        <div class="row r-amber"><div class="tag amber">ALERT</div><div class="what">Deployment<small>my-project · 09:42</small></div><div class="info">tap ✕</div></div>
+        <div class="row r-blue"><div class="tag blue">TEST</div><div class="what">Hostname monitor f...<small>my-project · 09:37</small></div><div class="info">tap ✕</div></div>
+        <div class="row" style="justify-content:center; color:#aab4c6; font-size:16px;">+1 more</div>
+      </div>
+      <div class="bottom">Tap a row to dismiss it</div>
+    </div></div></div>
+    <figcaption><b>4. Several at once.</b> Worst first: DOWN, UNKNOWN, ALERT, TEST, UP. Up to 3 rows, then "+ n more". Tapping a row dismisses it (not DOWN rows). The top bar colour could also follow the worst item.</figcaption>
+  </figure>
+
+  <!-- 5 Back up -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr green">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>10:01</span></div>
+      <div class="main">
+        <div class="f48">BACK UP</div>
+        <div class="f24">example.org</div>
+        <div class="f16">Down from 09:37 to 09:59 (22 min)</div>
+      </div>
+      <div class="bottom">Clears by itself at 10:09 · tap to clear now</div>
+    </div></div></div>
+    <figcaption><b>5. Recovered.</b> Shown for 10 minutes after 2 good checks in a row, so you notice it came back, then it goes to "All OK".</figcaption>
+  </figure>
+
+  <!-- 6 Unknown -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr grey">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:40</span></div>
+      <div class="main">
+        <div class="f48">UNKNOWN</div>
+        <div class="f24">example.org</div>
+        <div class="f16">Still failing after 24 hours.<br>Checks stopped: look at it yourself.</div>
+      </div>
+      <div class="bottom">Tap to dismiss</div>
+    </div></div></div>
+    <figcaption><b>6. Unknown.</b> After 24 hours of checks without recovery, the Worker stops checking. It stays until you dismiss it or a new alert comes in.</figcaption>
+  </figure>
+
+  <!-- 7 Alert -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr amber">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:43</span></div>
+      <div class="main">
+        <div class="f48">ALERT</div>
+        <div class="f24">Deployment</div>
+        <div class="f16">my-project · 09:42</div>
+      </div>
+      <div class="bottom">Tap to dismiss · clears at 15:42</div>
+    </div></div></div>
+    <figcaption><b>7. Other alert.</b> Deployment, Autoheal or DDoS. These never "recover", so they expire after 6 hours, or when tapped.</figcaption>
+  </figure>
+
+  <!-- 8 Test -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr blue">
+      <div class="top"><span><span class="dot" style="background:#3ddc84"></span>STATUS BOARD</span><span>09:38</span></div>
+      <div class="main">
+        <div class="f48">TEST</div>
+        <div class="f24">Hostname monitor failed</div>
+        <div class="f16">my-project · not a real outage</div>
+      </div>
+      <div class="bottom">Tap to dismiss · clears at 09:52</div>
+    </div></div></div>
+    <figcaption><b>8. Test.</b> From Send test in Umbraco Cloud. Blue, never red, so it cannot be mistaken for an outage. Expires after 15 minutes.</figcaption>
+  </figure>
+
+  <!-- 9 Stale -->
+  <figure>
+    <div class="frame"><div class="scaler"><div class="scr stale">
+      <div class="top"><span><span class="dot" style="background:#ff5252"></span>STALE</span><span>10:14</span></div>
+      <div class="list">
+        <div class="row r-red"><div class="tag red">DOWN</div><div class="what">example.org<small>since 09:37</small></div><div class="info">503</div></div>
+        <div class="row r-amber"><div class="tag amber">ALERT</div><div class="what">Deployment<small>my-project · 09:42</small></div><div class="info"></div></div>
+      </div>
+      <div class="bottom" style="background:#4a4f57; color:#fff;">No link since 10:02 · retrying</div>
+    </div></div></div>
+    <figcaption><b>9. Stale.</b> The link to the Worker is lost, so this may be out of date. The last known list stays, in faded colours, with a red dot and the time the link was lost. It goes back to normal when the board reconnects and gets the current list.</figcaption>
+  </figure>
+
+</div>
+
+<div class="notes">
+  <h2>Decisions for you</h2>
+  <ol>
+    <li><b>Times.</b> Screens 3, 5 and 9 show "since 09:37" and how long a site was down. The Worker knows these times but does not send them yet: it would need one small change (add the time to each line it sends). Without it, the board can only show times from when the board itself first saw the alert.</li>
+    <li><b>Top bar colour.</b> Keep it navy always (as drawn), or colour it to match the worst item, so the state shows even from across the room.</li>
+    <li><b>Tap behaviour.</b> One tap on a row dismisses it straight away. A tap is easy to make by accident on a resistive screen, so the other choice is "tap, then tap again within 3 seconds to confirm".</li>
+    <li><b>Sound or brightness.</b> The Basic screen has no speaker, but it can dim. For example: full brightness while anything is red, dimmed when all is OK.</li>
+  </ol>
+
+  <h2>Limits this mockup respects</h2>
+  <ul>
+    <li>Fonts are made in Nextion Editor at fixed sizes. This uses 16, 24, 32 and 48 pixels in Arial, so 4 fonts take room in the screen's memory.</li>
+    <li>Long names are cut at about 24 characters (the Worker already sends at most 30).</li>
+    <li>Colours are plain fills, which the screen stores in 16-bit colour, so they look slightly different on the real panel.</li>
+    <li>The "✕" in rows 4 needs to be in the generated font; otherwise it becomes "x".</li>
+  </ul>
+</div>
+
+<script>
+  for (const b of document.querySelectorAll(".toolbar button")) {
+    b.addEventListener("click", () => {
+      document.documentElement.style.setProperty("--scale", b.dataset.scale);
+      for (const o of document.querySelectorAll(".toolbar button")) o.setAttribute("aria-pressed", String(o === b));
+    });
+  }
+</script>
+</body>
+</html>

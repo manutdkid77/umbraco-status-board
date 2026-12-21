@@ -1,0 +1,12 @@
+{
+  "name": "umbraco-status-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test:local": "node test/local-tests.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  }
+}

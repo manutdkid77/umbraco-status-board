@@ -1,0 +1,27 @@
+{
+  // Cloudflare Worker for the Umbraco Cloud status board.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "umbraco-status-board",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // One Durable Object holds the state and the board's WebSocket.
+  // SQLite storage is the kind the free plan allows.
+  "durable_objects": {
+    "bindings": [{ "name": "BOARD", "class_name": "StatusBoard" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StatusBoard"] }],
+
+  // Settings that are not secret. WEBHOOK_SECRET and BOARD_TOKEN are secrets:
+  // set them with `npx wrangler secret put`, never here.
+  "vars": {
+    "CHECK_INTERVAL_SECONDS": "60",
+    "GOOD_CHECKS_NEEDED": "2",
+    "GIVE_UP_HOURS": "24",
+    "ALERT_EXPIRY_HOURS": "6",
+    "TEST_EXPIRY_MINUTES": "15",
+    "UP_SHOW_MINUTES": "10",
+    "CHECK_SCHEME": "https"
+  }
+}
