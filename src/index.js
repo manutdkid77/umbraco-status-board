@@ -251,12 +251,20 @@ export class StatusBoard extends DurableObject {
   async alarm() {
     const now = Date.now();
     const s = this.settings();
+    // The site checks can take seconds, and an alert or a dismiss can be saved
+    // meanwhile. So check first, then load the state again and apply the
+    // results to that fresh copy, or the save below would undo those changes.
+    const dueKeys = (await this.load()).items
+      .filter((it) => it.kind === "DOWN" && it.nextCheck <= now)
+      .map((it) => ({ key: it.key, host: it.host }));
+    const codes = await Promise.all(dueKeys.map((d) => this.checkHost(d.host)));
+
     const state = await this.load();
     let changed = false;
-
-    const due = state.items.filter((it) => it.kind === "DOWN" && it.nextCheck <= now);
-    const codes = await Promise.all(due.map((it) => this.checkHost(it.host)));
-    due.forEach((it, i) => {
+    dueKeys.forEach((d, i) => {
+      // Skip an item that was dismissed, or replaced by a new alert, during the check.
+      const it = state.items.find((x) => x.key === d.key);
+      if (!it || it.kind !== "DOWN" || !(it.nextCheck <= now)) return;
       const code = codes[i];
       if (code !== it.code) changed = true;
       it.code = code;
